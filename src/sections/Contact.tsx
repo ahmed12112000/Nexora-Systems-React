@@ -108,7 +108,7 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: '',
+      value: 'hmed.mgh@gmail.com',
       href: 'mailto:'
     },
     {
