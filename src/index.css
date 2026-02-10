@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 50% 3%;
+    --foreground: 230 60% 97%;
+    --card: 225 40% 8%;
+    --card-foreground: 230 60% 97%;
+    --popover: 225 40% 8%;
+    --popover-foreground: 230 60% 97%;
+    --primary: 183 100% 50%;
+    --primary-foreground: 225 50% 3%;
+    --secondary: 225 30% 12%;
+    --secondary-foreground: 230 60% 97%;
+    --muted: 225 30% 15%;
+    --muted-foreground: 225 20% 65%;
+    --accent: 183 100% 50%;
+    --accent-foreground: 225 50% 3%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 183 100% 50% / 0.18;
+    --input: 225 30% 15%;
+    --ring: 183 100% 50%;
+    --radius: 1rem;
+    
+    --bg-dark: #05060B;
+    --bg-darker: #0B0E1A;
+    --surface: #11152B;
+    --cyan: #00F0FF;
+    --cyan-dim: rgba(0, 240, 255, 0.12);
+    --cyan-border: rgba(0, 240, 255, 0.18);
+    --text-primary: #F4F6FF;
+    --text-secondary: #A7B0C8;
+    --success: #27FB5D;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#05060B] text-[#F4F6FF] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  
+  code, .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#00F0FF] to-[#00D4FF] bg-clip-text text-transparent;
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.18);
+  }
+  
+  .glow-cyan-strong {
+    box-shadow: 0 0 60px rgba(0, 240, 255, 0.25);
+  }
+  
+  .border-cyan {
+    border-color: rgba(0, 240, 255, 0.18);
+  }
+  
+  .border-cyan-hover:hover {
+    border-color: rgba(0, 240, 255, 0.45);
+  }
+  
+  .bg-surface {
+    background-color: #11152B;
+  }
+  
+  .bg-surface-hover:hover {
+    background-color: rgba(17, 21, 43, 0.8);
+  }
+  
+  .text-secondary {
+    color: #A7B0C8;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-4 bg-[rgba(0,240,255,0.12)] border border-[rgba(0,240,255,0.55)] text-[#00F0FF] rounded-xl font-semibold transition-all duration-300;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-[rgba(0,240,255,0.22)];
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+  }
+  
+  .btn-outline {
+    @apply px-8 py-4 bg-transparent border border-[rgba(0,240,255,0.3)] text-[#F4F6FF] rounded-xl font-semibold transition-all duration-300;
+  }
+  
+  .btn-outline:hover {
+    @apply border-[rgba(0,240,255,0.55)] text-[#00F0FF];
+  }
+  
+  .card-feature {
+    @apply bg-[#11152B] border border-[rgba(0,240,255,0.18)] rounded-[18px] p-8 transition-all duration-300;
+  }
+  
+  .card-feature:hover {
+    @apply border-[rgba(0,240,255,0.35)];
+    box-shadow: 0 20px 60px rgba(0, 102, 255, 0.2);
+    transform: translateY(-5px);
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 bg-[rgba(0,0,0,0.3)] border border-[rgba(0,240,255,0.2)] rounded-lg text-[#F4F6FF] placeholder-[#A7B0C8] transition-all duration-300;
+  }
+  
+  .input-field:focus {
+    @apply outline-none border-[#00F0FF];
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+  }
+  
+  .section-padding {
+    @apply px-6 sm:px-8 lg:px-16 xl:px-24;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in-left {
+    animation: fadeInLeft 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in-right {
+    animation: fadeInRight 0.8s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+  
+  .animate-border-pulse {
+    animation: borderPulse 4s ease-in-out infinite;
+  }
+  
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-40px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes fadeInRight {
+  from { 
+    opacity: 0; 
+    transform: translateX(40px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+  }
+  50% { 
+    box-shadow: 0 0 60px rgba(0, 240, 255, 0.25);
+  }
+}
+
+@keyframes borderPulse {
+  0%, 100% { 
+    border-color: rgba(0, 240, 255, 0.18);
+  }
+  50% { 
+    border-color: rgba(0, 240, 255, 0.35);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05060B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(0, 240, 255, 0.3);
+  color: #F4F6FF;
+}
